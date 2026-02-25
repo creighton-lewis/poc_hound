@@ -1,2 +1,5 @@
 __pycache__/modules.cpython-313.pyc
 /__pycache__
+__pycache__/modules.cpython-313.pyc
+*.pyc
+__pycache__/nparse.cpython-313.pyc
