@@ -8,6 +8,7 @@ from modules import NvdDB
 from modules import ExploitDB
 from modules import CVESearch
 from outparse import Output
+from nvdb2 import NvdDB2
 from nparse import NmapParse
 
 def main(args, keyword="", keyword_version=""):
@@ -39,23 +40,22 @@ def main(args, keyword="", keyword_version=""):
                         # Do service-based lookups
                         if args.exploitdb or args.all:
                             results = ExploitDB.find(kw, ver)
-                            output.exploitdb(results)
+                            if results:
+                                output.exploitdb(results)
                             
                         if args.msfmodule or args.all:
                             results = MsfModule.find(kw, ver)
                             output.msfmodule(results)
                             
                       
-                    
                     # Handle any CVEs found for the port
                     if "cve" in port and port["cve"]:
                         for cve_id in port["cve"]:
                             if args.cvesearch or args.all:
                                 results = CVESearch.find(cve_id)
-                                more_results = NvdDB.find(cve_id)
+                                more_results = NvdDB2.fetch_poc(cve_id)
                                 output.cvesearch(results)
-                                output.nvddb(more_results)
-
+                                print(more_results)
     # Direct keyword/CVE search
     else:
                 if args.exploitdb or args.all:
@@ -67,10 +67,14 @@ def main(args, keyword="", keyword_version=""):
                     output.msfmodule(results)
                 
                 if args.nvd or args.all:
-                    results = NvdDB.find(keyword, keyword_version)
+                    results = NvdDB2.fetch_poc(keyword) #does not need output.NvDB2 because output is already handled within the file
+                    print(results)
+                    if not results:
+                        results = NvdDB.find(keyword)
                     output.nvddb(results)
+
                 if args.cvesearch or args.all:
-                    results = CVESearch.find(keyword)
+                    results = CVESearch.find(keyword) #Calls the class.function(paramater)
                     output.cvesearch(results)
     # Handle output
     if args.output:

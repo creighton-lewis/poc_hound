@@ -1,7 +1,7 @@
 import json
 import requests 
 import os 
-#Modules: These are the functions that help get the results we see 
+#Modules: These are the functions that help get the results we see================================ 
 class MsfModule():
     
     def __init__(self):
@@ -54,14 +54,13 @@ class NvdDB():
         if resp.status_code == 200:
             return resp.json()
         if resp.status_code != 200:
-            return False
-        keyword = f"{keyword} {version}"
-        keyword = keyword.replace(" ", "%20")
-        resp = requests.get(f"https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch={keyword}")
-        if resp.status_code == 200:
-            return resp.json()
-        if resp.status_code != 200:
-            return False
+            keyword = f"{keyword} {version}"
+            keyword = keyword.replace(" ", "%20")
+            resp = requests.get(f"https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch={keyword}")
+            if resp.status_code == 200:
+                return resp.json()
+            if resp.status_code != 200:
+                return False
        
 """
 class CVESearch():

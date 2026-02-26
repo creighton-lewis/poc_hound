@@ -161,6 +161,7 @@ class NmapParse:
                             svc_info = ""
 
                         # ---- CVE parsing block --------------------------------
+                        
                         vulners_cves: List[str] = []
 
                         for script in port.findall("script[@id='vulners']"):
@@ -240,18 +241,12 @@ class NmapParse:
 
                 hosts.append(host_info)
                 #----Automated Exploit Finder -----------------------
-                """ 
                 def results():
-                    cves = re.findall(r"CVE-\d{4}-\d{4,7}", out)
-                    print(cves)
-                    for cve in cves:
-                        subprocess.run(["uv", "run", "poc.py", "-s", cve])
-                        #subprocess.run(["uv", "run", "main.py", "-k", cve, "--nvd"])
-                        #subprocess.run(["uv", "run", "main.py", "-k", cve, "--cvesearch"])
+                    for cve in vulners_cves:
+                        subprocess.run(["uv", "run", "main.py", "-k", cve, "--nvd"])
                     #print(cves) # this is only thing that returns a value
                 results()
-                """
-             
+        
                 """
                 #(xml_file:Path | str) -> Optional[List[Dict[str,Any]]]:
                     keyword = print(svc_product)
